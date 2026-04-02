@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventSpot — Discover Events Near You</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <span class="brand-icon"><i class="bi bi-lightning-charge-fill"></i></span>
+        <span class="brand-text">EventSpot</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero-section">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="container hero-content text-center">
+      <span class="hero-badge"><i class="bi bi-geo-alt-fill me-1"></i> Live near you</span>
+      <h1 class="hero-heading">Discover Events<br /><span class="accent-text">Near You</span></h1>
+      <p class="hero-sub">From music festivals to tech meetups — find your next unforgettable experience.</p>
+      <a href="#events" class="btn btn-hero">
+        Explore Events <i class="bi bi-arrow-down ms-1"></i>
+      </a>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED EVENTS ===== -->
+  <section class="events-section" id="events">
+    <div class="container">
+
+      <!-- Section Header -->
+      <div class="section-header text-center mb-5">
+        <span class="section-label">What's On</span>
+        <h2 class="section-title">Featured Events</h2>
+        <p class="section-sub">Hand-picked experiences happening around you this season.</p>
+      </div>
+
+      <!-- Search + Filter Bar -->
+      <div class="row justify-content-center mb-5">
+        <div class="col-lg-7">
+          <div class="search-wrap">
+            <i class="bi bi-search search-icon"></i>
+            <input
+              type="text"
+              id="searchInput"
+              class="form-control search-input"
+              placeholder="Search events by name or location…"
+            />
+            <span class="search-clear" id="clearSearch" title="Clear">
+              <i class="bi bi-x-lg"></i>
+            </span>
+          </div>
+        </div>
+        <div class="col-lg-3 mt-3 mt-lg-0">
+          <select class="form-select filter-select" id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="music">Music</option>
+            <option value="tech">Tech</option>
+            <option value="food">Food & Drink</option>
+            <option value="art">Art & Culture</option>
+            <option value="sports">Sports</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Loading Spinner -->
+      <div id="loadingSpinner" class="text-center py-5">
+        <div class="custom-spinner">
+          <div class="spinner-ring"></div>
+        </div>
+        <p class="mt-3 loading-text">Fetching events…</p>
+      </div>
+
+      <!-- No Results -->
+      <div id="noResults" class="text-center py-5 d-none">
+        <i class="bi bi-calendar-x no-results-icon"></i>
+        <p class="no-results-text">No events match your search.</p>
+        <button class="btn btn-outline-reset" onclick="resetSearch()">Reset Filters</button>
+      </div>
+
+      <!-- Events Grid -->
+      <div class="row g-4" id="eventsGrid"></div>
+
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-card">
+        <div class="row align-items-center gy-4">
+          <div class="col-lg-7">
+            <span class="section-label">Get In Touch</span>
+            <h2 class="contact-title">Want to List Your Event?</h2>
+            <p class="contact-sub">Reach thousands of local attendees. Submit your event details and we'll feature it on our platform.</p>
+          </div>
+          <div class="col-lg-5 text-lg-end">
+            <a href="mailto:hello@eventspot.com" class="btn btn-contact">
+              <i class="bi bi-envelope-fill me-2"></i> hello@eventspot.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-md-4">
+          <span class="footer-brand"><i class="bi bi-lightning-charge-fill me-1"></i> EventSpot</span>
+        </div>
+        <div class="col-md-4 text-md-center">
+          <span class="footer-copy">&copy; 2026 EventSpot. All rights reserved.</span>
+        </div>
+        <div class="col-md-4 text-md-end d-flex justify-content-md-end gap-3">
+          <a href="#" class="footer-link">Privacy</a>
+          <a href="#" class="footer-link">Terms</a>
+          <a href="#" class="footer-link">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== REGISTER MODAL ===== -->
+  <div class="modal fade" id="registerModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-custom">
+        <div class="modal-header border-0">
+          <h5 class="modal-title" id="modalEventName">Register for Event</h5>
+          <button type="button" class="btn-close btn-close-custom" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-event-meta" id="modalEventMeta"></p>
+          <div class="mb-3">
+            <label class="form-label label-custom">Full Name</label>
+            <input type="text" class="form-control input-custom" placeholder="Usama Khan" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label label-custom">Email Address</label>
+            <input type="email" class="form-control input-custom" placeholder="you@example.com" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label label-custom">Phone (optional)</label>
+            <input type="tel" class="form-control input-custom" placeholder="+92 300 0000000" />
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-modal-cancel" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-modal-register" onclick="confirmRegister()">Confirm Registration</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="successToast" class="toast align-items-center toast-custom" role="alert">
+      <div class="d-flex">
+        <div class="toast-body">
+          <i class="bi bi-check-circle-fill me-2 text-success"></i>
+          <span id="toastMessage">You're registered! See you there 🎉</span>
+        </div>
+        <button type="button" class="btn-close ms-auto me-2" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="js/events.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
